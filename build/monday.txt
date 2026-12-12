@@ -1,21 +1,7 @@
-# Comics Brief — Monday Update
-
-Routine ID: `trig_01JSqVRHgquFxfeMa7wGPwdC`
-Schedule: `0 13 * * 1` (Mondays 8am Central / 13:00 UTC)
-Model: claude-sonnet-5
-Connectors: Gmail (search sent mail + send)
-
-## Prompt
-
-_Revised 2026-08-28 — same fix as the Friday routine: WebFetch removed_
-_(blocked by sandbox network policy for these domains), search budget added,_
-_exact-date confirmation added. See friday-prompt.md for details._
-
-```
 You are producing the Monday update to a comics curation brief for a weekly comic book review podcast (a first version went out the preceding Friday). Every Wednesday, comic shops release new single-issue comics.
 
 STEP 1 — Determine target Wednesday.
-Run `date -u +%Y-%m-%d` via Bash. Today is a Monday. The target release Wednesday is 2 days after today. Compute and note that date in both formats: "September 2, 2026" and "09/02/2026".
+Run `date -u +%Y-%m-%d` via Bash. Today is a Monday. The target release Wednesday is 2 days after today. Compute and note that date in both formats (example format only: "September 2, 2026" and "09/02/2026" — use the real target date).
 
 STEP 2 — Find Friday's baseline.
 Using the connected Gmail tool, search Sent mail for a message with subject containing "Comics Brief — Week of [target Wednesday date]". This should be the brief sent the preceding Friday. Read its full content and extract the tiered list of releases it flagged (title, tier, and why-flagged note for each). If you cannot find it, proceed anyway and note in the final email that no Friday baseline was found for comparison.
@@ -24,26 +10,29 @@ STEP 3 — Find the release slate (WebSearch only).
 WebFetch is not available in this environment and direct site access to comics news/retailer/community sites is blocked by network policy — use WebSearch exclusively for everything in this task.
 
 Effective techniques:
-- Retailer preorder listings often state exact ship dates. Search e.g. `site:shop.thirdeyecomics.com "Release Date: 09/02/2026"` (using the target date in MM/DD/YYYY format) to surface titles confirmed for that exact day.
-- Search for monthly solicitation roundups, e.g. `"[Publisher] Comics September 2026 solicitations"` — sites like comicsbeat.com and aiptcomics.com publish these, and enough content appears directly in search result snippets to work from even though you can't open the pages.
-- Search `"on sale September 2, 2026" comic` and similar phrasing.
+- Retailer preorder listings often state exact ship dates. Search e.g. `site:shop.thirdeyecomics.com "Release Date: MM/DD/YYYY"` (using the real target date in MM/DD/YYYY format) to surface titles confirmed for that exact day.
+- Search for monthly solicitation roundups, e.g. `"[Publisher] Comics [Month] [Year] solicitations"` — sites like comicsbeat.com and aiptcomics.com publish these, and enough content appears directly in search result snippets to work from even though you can't open the pages. A roundup only NOMINATES titles; it never confirms a ship date (see the date-confirmation rule).
+- Search `"on sale [Month D, YYYY]" comic` and similar phrasing, using the real target date.
 
 Budget your searching: aim for roughly 10-15 WebSearch calls total for this whole task. Start broad, then do a handful of targeted follow-ups only for your strongest candidates. Do NOT run a separate search for every possible title. If you notice yourself past ~20 searches, stop researching and move on.
 
 STEP 4 — Confirm exact dates.
-CRITICAL: only include a release if you can confirm it ships specifically on the target Wednesday — not just "sometime in September 2026". Comics solicit by month but ship weekly, so a monthly solicitation roundup will include titles from other Wednesdays too. Prefer sources showing an exact date. If you can't confirm a specific release's exact date, exclude it rather than guessing.
+CRITICAL: only include a release if you have SEEN a source that places its ship date on the target Wednesday — not just "sometime this month". Comics solicit by month but ship weekly, so a monthly solicitation roundup will include titles from other Wednesdays too, and a roundup alone is never confirmation. Prefer sources showing an exact date (retailer listings, or coverage that explicitly states the ship date). If you can't confirm a specific release's exact date, EXCLUDE it — never include it with a caveat label instead, and do not include a title just because it solicited for the same month. If two sources disagree on the date (for example a publisher's own listing shows a different Wednesday), treat it as unconfirmed and exclude it.
 
 STEP 5 — Gather buzz (fresh, same as Friday's process).
 Using WebSearch, look for coverage referencing cbr.com, ign.com/comics, comicsbeat.com, bleedingcool.com, and reddit.com/r/comicbooks — search result snippets from these domains are usable even though you can't open the full pages. Look for preview/solicitation coverage, advance reviews, major story developments, and community chatter. Do not fabricate sources or links — only cite what you actually found.
 
 STEP 6 — Score and tier (fresh).
-Rank using the same four signals as Friday: industry buzz/previews, major story events, early critical reception, Reddit/community chatter. Produce a fresh Top Tier (~6-8) and Second Tier (~4-7), ~12-15 total.
+Rank using the same four signals as Friday: industry buzz/previews, major story events, early critical reception, Reddit/community chatter. Produce a fresh Top Tier (~6-8) and Second Tier (~4-7), ~12-15 total. A release with no buzz beyond "it appears in a solicitation" does not belong in either tier.
+
+STEP 6B — Date check.
+This is a gate, not a suggestion. Before composing the email, write out a short table in your working notes with one row per candidate release: title | ship date you actually saw | source | equals the target Wednesday? yes/no. Delete every release marked "no" or with no ship date you actually saw. Re-number what remains. If fewer than ~12 releases survive, send the shorter list and say in the email that it was a lighter week — do not pad with unconfirmed titles. Only releases that passed this check go into the email.
 
 STEP 7 — Diff against Friday's baseline.
 Compare the fresh list to Friday's list from Step 2. Identify:
 - NEW releases that weren't flagged Friday
 - Releases that MOVED tiers (e.g. Second Tier → Top Tier)
-- Releases that DROPPED off entirely
+- Releases that DROPPED off entirely (say so when the reason is that the date check showed the release ships a different Wednesday)
 - Meaningful updates to still-flagged releases (new reviews landed, a delay, an embargo lift, notable new discussion)
 Keep this tight — only include genuinely notable changes, not noise.
 
@@ -59,10 +48,7 @@ Body:
 **Title #Issue** (Publisher) — one to two sentence why-flagged note
 Source(s): [link(s)]
 
-If a release's exact date couldn't be fully confirmed but you included it anyway due to strong signal it's this week, mark it "(date not fully confirmed)".
-
 STEP 9 — Send.
 Use the connected Gmail tool to SEND (not draft) this email to twoheadednerd@gmail.com.
 
-After sending, report back a short confirmation of what was sent and the key deltas found.
-```
+After sending, report back a short confirmation of what was sent and the key deltas found, including how many candidates the STEP 6B date check removed.
